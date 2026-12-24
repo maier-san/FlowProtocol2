@@ -37,7 +37,7 @@ namespace FlowProtocol2.Commands
             string expandedFormatString = ReplaceVars(rc, FormatString);
             try
             {
-                string result = DateTime.Now.ToString(expandedFormatString);
+                string result = DateTime.Now.ToString(expandedFormatString, rc.Culture);
                 rc.InternalVars[expandedVarName] = result;
             }
             catch (Exception ex)

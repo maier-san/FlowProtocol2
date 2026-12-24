@@ -10,9 +10,15 @@
 >>|@Ausgabe >> Drei Monate später: d2 = $d2
 >>|~DateFormat d3 = $d2|dddd
 >>|@Ausgabe >> Das ist ein $d3.
+>>|~SetCulture fr-FR
+>>|~DateFormat d4 = $d2|dddd
+>>|@Ausgabe >> C'est un $d4
 ~DateSet d1 = 14.02.2024|dd.MM.yyyy
 @Ausgabe >> d1 = $d1
 ~DateAdd d2 = $d1|3|M
 @Ausgabe >> Drei Monate später: d2 = $d2
 ~DateFormat d3 = $d2|dddd
 @Ausgabe >> Das ist ein $d3.
+~SetCulture fr-FR
+~DateFormat d4 = $d2|dddd
+@Ausgabe >> C'est un $d4

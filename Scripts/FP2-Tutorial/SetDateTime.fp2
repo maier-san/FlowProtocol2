@@ -5,6 +5,12 @@
 >>|~SetDateTime Wochentag = dddd
 >>|~SetDateTime Uhrzeit = HH:mm
 >>|@Ausgabe >> Es ist $Wochentag und $Uhrzeit Uhr.
+>>|~SetCulture fr-FR
+>>|~SetDateTime Wochentag = dddd
+>>|@Ausgabe >> C'est $Wochentag
 ~SetDateTime Wochentag = dddd
 ~SetDateTime Uhrzeit = HH:mm
 @Ausgabe >> Es ist $Wochentag und $Uhrzeit Uhr.
+~SetCulture fr-FR
+~SetDateTime Wochentag = dddd
+@Ausgabe >> C'est $Wochentag

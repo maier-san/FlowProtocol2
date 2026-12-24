@@ -3,7 +3,7 @@
 ~AddHelpLine Beginnend mit ~<Befehlsname> und Einbindung aller Argumente in runden Klammern.
 ~AddHelpLine Verwende folgende Präfixe, um den Typ der Argumente anzugeben: v = Name einer Variable, t = Funktionsname (ohne Variablenauflösung), 
 	__ d = Datumsangabe (inklusive Variablen), i = ganzzahliger Wert (inklusive Variablen), f = Dezimalwert (inklusive Variablen), x = beliebiger Text,
-	__ s = beliebiger Text ohne Strichpunkt, k = Key (inklusive Variablen)
+	__ s = beliebiger Text ohne Strichpunkt, k = Key (inklusive Variablen), j = Schalter (ohne Variablen)
 ~AddHelpLine Verwendet eckige Klammern um einzelne optionale Blöcke zu kennzeichnen.
 ~AddHelpLine Variablennamen, die "File" oder "Path" enthalten werden, werden um Pfadtrennzeichenersetzungen ergänzt.
 ~AddHelpLine Beispiel: ~Tralala (vVarName) = (dDatum)[; Range=(iVon)..(iBis)][; BaseKey=(vBaseKey)]
@@ -47,7 +47,7 @@
 // Key
 ~Set reporeg(k)=[A-Za-z0-9\$\(\)]*'?
 // Alle Typen
-~Set AllTypes=v t d i f x s k
+~Set AllTypes=v t d i f x s k j
 ~Replace AllTypeBlock=$AllTypes|$Chr(32)->
 ~Split AllTypeList=$AllTypes|$Chr(32)
 
@@ -67,7 +67,11 @@
 ~Split MaskSignList=\ $Chr(124) . ? * + - ^|$Chr(32)
 ~ForEach token in ArgList
 	~RegExMatch regvar=$token|([$AllTypeBlock])([^)]+)\)(.*)
-	~If $regvar(0)
+	@Debug >> token=$token
+		> regvar(1)=$regvar(1)
+		> regvar(2)=$regvar(2)
+		> regvar(3)=$regvar(3)
+	~If $regvar(0)		
 		~AddTo argidx+=1
 		~Set argindex($argidx)=$argidx
 		~Set argtype($argidx)=$regvar(1)
@@ -75,7 +79,10 @@
 		~Replace argtext($argidx)=$regvar(2)|$Chr(149)->$Chr(32)
 		~Replace argsyntax($argidx)=$regvar(3)|$Chr(149)->$Chr(32)
 		~Set pexp=$regvar(3)
-		~Set ParserExpression=$ParserExpression(##$argtype($argidx)##)
+		~If $regvar(1)==j
+			~Set ParserExpression=$ParserExpression$regvar(2)
+		~Else
+			~Set ParserExpression=$ParserExpression(##$argtype($argidx)##)
 		~Set ExceptionVarList=$ExceptionVarList expanded$argname($argidx)='{expanded$argname($argidx)}'
 		~Split CountEKA=$Syntaxpassed|[			
 		~CalculateExpression groupindex($argidx) = $argidx + $CountEKA(0) - 1
